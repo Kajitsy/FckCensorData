@@ -1,0 +1,73 @@
+name: Изменить трек в базе
+description: Сообщить, что нужно изменить у трека, который уже есть в базе
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Убедитесь, что у вас установлена последняя версия клиента и обновлена база треков FckCensor. Проверьте, нет ли похожих issue среди открытых и закрытых.
+
+  - type: input
+    id: artist
+    attributes:
+      label: Исполнитель
+      placeholder: "Исполнитель"
+    validations:
+      required: true
+
+  - type: input
+    id: track
+    attributes:
+      label: Название трека
+      placeholder: "Название трека"
+    validations:
+      required: true
+
+  - type: textarea
+    id: current
+    attributes:
+      label: Что сейчас указано в базе
+      description: Опишите текущую запись или отметку о треке.
+      placeholder: "Трек помечен как зацензуренный"
+    validations:
+      required: true
+
+  - type: textarea
+    id: requested
+    attributes:
+      label: Что нужно изменить
+      description: Укажите, как должна выглядеть правильная запись.
+      placeholder: "Убрать отметку о цензуре"
+    validations:
+      required: true
+
+  - type: textarea
+    id: reason
+    attributes:
+      label: Почему нужно изменить
+      description: Кратко объясните, в чём ошибка или почему запись устарела.
+      placeholder: "В актуальной версии трека ненормативной лексики нет"
+    validations:
+      required: true
+
+  - type: textarea
+    id: source
+    attributes:
+      label: Ссылка или сведения о треке
+      description: Добавьте ссылку на нужную версию, если трек доступен. Если он удалён с площадки, укажите это и добавьте сохранившиеся сведения, если они есть.
+      placeholder: |
+        Площадка:
+        Статус: доступен / удалён
+        Ссылка или дополнительные сведения:
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Проверки
+      options:
+        - label: Я проверил(а), что трек уже есть в базе FckCensor.
+          required: true
+        - label: Я проверил(а), что похожих issue среди открытых и закрытых нет.
+          required: true
