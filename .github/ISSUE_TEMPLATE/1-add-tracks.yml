@@ -1,0 +1,50 @@
+name: Добавить треки
+description: Предложить треки, которых нет в базе, но они зацензурены 
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Сначала удостоверьтесь, что у вас установлена последняя версия клиента и обновлена база треков FckCensor. Проверьте, нет ли этих треков в открытых или закрытых issue.
+
+  - type: textarea
+    id: tracks
+    attributes:
+      label: Какие треки добавить
+      description: Укажите исполнителя и точное название каждого трека. Если треков несколько, перечислите их отдельными строками.
+      placeholder: |
+        Исполнитель — Название трека
+        Исполнитель — Название трека
+    validations:
+      required: true
+
+  - type: textarea
+    id: links
+    attributes:
+      label: Ссылки и сведения о доступности
+      description: Укажите площадку и ссылку на трек, если он ещё доступен. Если трек удалён, напишите об этом и добавьте любые сохранившиеся сведения или архивную ссылку, если они есть.
+      placeholder: |
+        Исполнитель — Название трека
+        Площадка: название
+        Статус: удалён / доступен
+        Ссылка или дополнительные сведения:
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Дополнительные сведения
+      description: Укажите альбом, версию или другие детали, которые помогут отличить трек от похожих.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Проверки
+      options:
+        - label: Я проверил(а), что треков нет в актуальной базе FckCensor.
+          required: true
+        - label: Я проверил(а), что похожих issue среди открытых и закрытых нет.
+          required: true
